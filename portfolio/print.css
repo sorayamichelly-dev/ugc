@@ -134,7 +134,8 @@ h1, h2, h3 { break-after: avoid; }
 .mt-hand { font-size: 40px; }
 .marcas-brilho { top: 12px; width: 38px; height: 44px; }
 .marcas-lista { gap: 14px 20px; }
-.marca { width: 78px; height: 78px; padding: 9px; box-shadow: 3px 3px 0 var(--ink); }
+.marca { width: 76px; height: 76px; padding: 9px; box-shadow: 3px 3px 0 var(--ink); }
+.marcas-lista { gap: 12px 12px; }
 .marca span { font-size: 11px; }
 #melhores { break-before: page; padding-top: 24px; }
 /* as fotos seguem na mesma folha da faixa "sua marca aqui", que sozinha
