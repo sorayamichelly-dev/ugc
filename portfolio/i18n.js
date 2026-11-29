@@ -168,6 +168,8 @@ const EN = {
   'Simple Organic': 'Simple Organic',
   'Unboxing · skincare': 'Unboxing · skincare',
   'Blush líquido · maquiagem': 'Liquid blush · makeup',
+  'Polea Care': 'Polea Care',
+  'Perfume Aurora · fragrância': 'Aurora perfume · fragrance',
   'Grupo Boticário': 'Grupo Boticário',
   'Campanha de cadastro · renda extra': 'Sign-up campaign · side income',
   'Rexona': 'Rexona',
