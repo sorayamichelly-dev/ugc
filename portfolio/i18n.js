@@ -25,6 +25,7 @@ const EN = {
   'Produto em uso · cabelo': 'Product in use · hair',
   'Letty': 'Letty',
   'Produto em uso · maquiagem': 'Product in use · makeup',
+  'Retrato com produto · desodorante': 'Portrait with product · deodorant',
   'Joias': 'Jewellery',
   'Retrato · moda': 'Portrait · fashion',
   'Máscara para olheiras': 'Under-eye patches',
