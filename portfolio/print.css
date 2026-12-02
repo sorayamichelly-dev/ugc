@@ -79,9 +79,11 @@ section { padding-block: 16px; }
    numa linha so */
 .reel { grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .clip .frame { max-width: 94px; }
-/* em cartao de 94px a etiqueta "MATERNIDADE" nao cabia e saia cortada */
-.clip .frame-tag { font-size: 7.5px; letter-spacing: 0.06em; top: 6px; right: 6px; padding: 2px 6px 3px; border-width: 1.5px; }
-#melhores .clip .frame-tag { font-size: 9.5px; letter-spacing: 0.1em; top: 9px; right: 9px; padding: 3px 9px 4px; border-width: 2px; }
+/* dentro dos nichos a etiqueta so repetia o cabecalho da secao e, com nome
+   longo, cobria um terco do cartao de 94px; nos melhores ela fica, porque
+   ali as categorias vem misturadas */
+#videos .clip .frame-tag { display: none; }
+#melhores .clip .frame-tag { font-size: 9px; letter-spacing: 0.06em; top: 8px; right: 8px; padding: 3px 8px 4px; border-width: 2px; max-width: 76%; text-align: center; line-height: 1.15; }
 .clip { gap: 7px; }
 .clip-title { font-size: 13px; }
 .clip-sub { font-size: 8.5px; }

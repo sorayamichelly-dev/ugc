@@ -96,6 +96,7 @@ const EN = {
     'Baby essentials, first foods, bottles, toys, a tidy nursery. I speak as one mother to another — with the real doubt she has before buying.',
   'Nicho base': 'Core niche',
   'Beleza': 'Beauty',
+  'Beleza e Cuidados Pessoais': 'Beauty &amp; Personal Care',
   'Skincare, cabelo, perfumaria. Textura na mão, aplicação em tempo real, antes e depois honesto. A marca continua bonita vista de perto.':
     'Skincare, hair, fragrance. Texture in hand, application in real time, an honest before and after. The brand still looks good seen up close.',
   'Alta demanda': 'High demand',
@@ -148,7 +149,7 @@ const EN = {
   'comece por aqui ✦': 'start here ✦',
   'Todos os <span class="said">vídeos</span>': 'All the <span class="said">videos</span>',
   'separados por nicho': 'grouped by niche',
-  'Beleza <small>skincare, cabelo e maquiagem</small>': 'Beauty <small>skincare, hair and makeup</small>',
+  'Beleza e Cuidados Pessoais <small>skincare, cabelo, maquiagem e perfumaria</small>': 'Beauty &amp; Personal Care <small>skincare, hair, makeup and fragrance</small>',
   'Casa <small>cozinha, limpeza e eletro</small>': 'Home <small>kitchen, cleaning and appliances</small>',
   'Moda <small>provador, look e acessório</small>': 'Fashion <small>try-on, outfit and accessories</small>',
   'Maternidade <small>gestação, bebê e rotina de mãe</small>': 'Motherhood <small>pregnancy, baby and a mother’s routine</small>',
