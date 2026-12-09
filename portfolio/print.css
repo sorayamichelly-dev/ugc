@@ -136,7 +136,7 @@ h1, h2, h3 { break-after: avoid; }
 .mt-hand { font-size: 40px; }
 .marcas-brilho { top: 12px; width: 38px; height: 44px; }
 .marcas-lista { gap: 14px 20px; }
-.marca { width: 72px; height: 72px; padding: 8px; box-shadow: 3px 3px 0 var(--ink); }
+.marca { width: 72px; height: 72px; box-shadow: 3px 3px 0 var(--ink); }
 /* duas fileiras de cinco: com dez marcas, numa linha so os logos ficariam
    pequenos demais para serem lidos no papel */
 .marcas-lista { display: grid; grid-template-columns: repeat(6, max-content); justify-content: center; gap: 12px 14px; }
