@@ -162,6 +162,12 @@ h1, h2, h3 { break-after: avoid; }
 .nicho-faixa:first-of-type { margin-top: 2px; }
 .nicho-faixa small { font-size: 10px; }
 #contato { padding-top: 0; }
+/* a largura de impressao (794px) cai na regra de celular e empilhava o
+   convite em cima dos canais, gastando meia folha; no papel ele volta a
+   ser a dupla "texto | canais", como no site */
+.contact { grid-template-columns: 1fr auto; gap: 30px; padding: 30px 34px; box-shadow: 6px 6px 0 var(--ink); }
+.contact h2 { font-size: 38px; }
+.channels { min-width: 330px; }
 .contact { padding: 20px 24px; }
 .channel { padding: 10px 15px; font-size: 13.5px; }
 .channels { gap: 8px; min-width: 260px; }

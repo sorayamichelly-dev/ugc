@@ -28,7 +28,11 @@ const EN = {
   'Retrato com produto · desodorante': 'Portrait with product · deodorant',
   'Joias': 'Jewellery',
   'Retrato · moda': 'Portrait · fashion',
-  'Máscara para olheiras': 'Under-eye patches',
+  'Abib PDRN': 'Abib PDRN',
+  'Produto em uso · skincare': 'Product in use · skincare',
+  'Pantene': 'Pantene',
+  'Neutrogena Hydro Boost': 'Neutrogena Hydro Boost',
+  'Produto na mão · skincare': 'Product in hand · skincare',
   'O seu produto também rende foto': 'Your product works as a photo too',
   'Me chama pra fotografar': 'Ask me to shoot it',
 
