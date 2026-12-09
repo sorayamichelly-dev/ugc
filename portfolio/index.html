@@ -335,6 +335,7 @@
 
   /* faixa de prova social: quem ja confiou no trabalho */
   .faixa-marcas {
+    --marcas-gap: 24px;
     position: relative;
     border-top: 3px solid var(--ink);
     border-bottom: 3px solid var(--ink);
@@ -392,19 +393,61 @@
     font-size: clamp(30px, 5.4vw, 56px);
   }
 
+  /* a faixa corre na horizontal em vez de empilhar fileiras: assim cabem
+     circulos maiores e cada logo da para ler de longe */
+  .marcas-pista {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .marcas-pista::-webkit-scrollbar { display: none; }
+
+  /* com o JS ligado a lista e duplicada e desliza sozinha; sem JS continua
+     sendo uma fileira que a pessoa arrasta com o dedo */
+  .marcas-pista.loop {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
   .marcas-lista {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 8px 18px 14px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 100%;
     justify-content: center;
-    gap: 14px 16px;
+    gap: var(--marcas-gap);
+  }
+
+  .marcas-pista.loop .marcas-lista {
+    justify-content: flex-start;
+    animation: marcas-desliza 46s linear infinite;
+  }
+
+  .marcas-pista.loop:hover .marcas-lista,
+  .marcas-pista.loop:focus-within .marcas-lista {
+    animation-play-state: paused;
+  }
+
+  @keyframes marcas-desliza {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - var(--marcas-gap) / 2)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marcas-pista.loop { overflow-x: auto; }
+    .marcas-pista.loop .marcas-lista { animation: none; }
   }
 
   .marca {
-    width: clamp(68px, 7.2vw, 78px);
-    height: clamp(68px, 7.2vw, 78px);
+    flex: 0 0 auto;
+    width: clamp(104px, 11vw, 130px);
+    height: clamp(104px, 11vw, 130px);
     border-radius: 50%;
     border: 3px solid var(--ink);
     background: var(--paper);
@@ -429,6 +472,13 @@
     width: 78%;
     height: 46%;
     object-fit: contain;
+  }
+
+  /* brasao cheio de detalhe fino e dourado claro: na caixa padrao nao dava
+     para ler, entao ganha mais espaco dentro do circulo */
+  .marca.detalhado img {
+    width: 88%;
+    height: 68%;
   }
 
   /* faixa que abre cada nicho dentro de "todos os videos" */
@@ -1361,11 +1411,12 @@
         <span class="mt-linha2"><span class="mt-que">que</span> <span class="mt-hand">confiaram</span></span>
       </p>
 
+      <div class="marcas-pista">
       <ul class="marcas-lista">
         <li class="marca"><img src="logo-simple.png" alt="Simple Organic" width="460" height="96" loading="lazy"></li>
         <li class="marca"><img src="logo-lux.png" alt="LUX" width="460" height="173" loading="lazy"></li>
         <li class="marca"><img src="logo-letty.png" alt="Letty Cosméticos" width="460" height="118" loading="lazy"></li>
-        <li class="marca"><img src="logo-gold-spell.png" alt="By Gold Spell Co." width="460" height="454" loading="lazy"></li>
+        <li class="marca detalhado"><img src="logo-gold-spell.png" alt="By Gold Spell Co." width="460" height="454" loading="lazy"></li>
         <li class="marca"><img src="logo-forever-liss.png" alt="Forever Liss Professional" width="460" height="382" loading="lazy"></li>
       <li class="marca"><img src="logo-rexona.png" alt="Rexona" width="460" height="452" loading="lazy"></li>
       <li class="marca"><img src="logo-boticario.png" alt="Grupo Boticário" width="460" height="149" loading="lazy"></li>
@@ -1374,6 +1425,7 @@
       <li class="marca"><img src="logo-pantene.png" alt="Pantene Pro-V" width="460" height="290" loading="lazy"></li>
       <li class="marca"><img src="logo-mrv.png" alt="MRV" width="460" height="132" loading="lazy"></li>
       </ul>
+      </div>
     </div>
   </section>
 
@@ -1882,6 +1934,28 @@
     video.addEventListener('pause', function () { frame.classList.remove('playing'); });
     video.addEventListener('ended', function () { frame.classList.remove('playing'); });
   });
+</script>
+
+<script>
+  /* duplica a fileira de marcas para ela girar sem fim; se o JS nao rodar,
+     a faixa continua sendo uma fileira que rola com o dedo */
+  (function () {
+    var pista = document.querySelector('.marcas-pista');
+    var lista = pista && pista.querySelector('.marcas-lista');
+    if (!lista) return;
+
+    var originais = Array.prototype.slice.call(lista.children);
+    if (originais.length < 4) return;
+
+    originais.forEach(function (item) {
+      var copia = item.cloneNode(true);
+      copia.classList.add('clone');
+      copia.setAttribute('aria-hidden', 'true');
+      lista.appendChild(copia);
+    });
+
+    pista.classList.add('loop');
+  })();
 </script>
 
 <script src="i18n.js" defer></script>
