@@ -98,6 +98,11 @@ def montar_html():
     s = re.sub(r'<p class="reel-foot">.*?</p>', "", s, flags=re.S)
     # cada capa abre o reel: o link ja existe na legenda do clipe
     s = envolver_capas(s)
+    # as fotos da galeria ficam no site no arquivo original, em resolucao
+    # cheia; no papel elas sao impressas num quadrinho de ~3 cm, entao o PDF
+    # leva uma copia do tamanho certo — mesma aparencia, arquivo tres vezes
+    # menor para a marca baixar
+    s = aliviar_imagens(s)
 
     with open(os.path.join(AQUI, "print.css"), encoding="utf-8") as f:
         s = s.replace("</body>", "<style>\n" + f.read() + "\n</style>\n</body>")
@@ -124,6 +129,63 @@ def envolver_capas(s):
     # o figure pode trazer um id (ancora de uma marca da faixa), entao o
     # padrao precisa aceitar atributos depois da classe
     return re.sub(r'<figure class="clip"[^>]*>.*?</figure>', por_clipe, s, flags=re.S)
+
+
+# a A4 tem 794px de largura. Medindo o HTML de impressao, a polaroid da
+# capa sai com 294px e cada foto da galeria com 105px; cerca de tres vezes
+# isso ja cobre os 300dpi da impressao, e o resto so engorda o arquivo
+LARGURA_PRINT = 900
+LARGURA_GALERIA = 420
+
+
+def aliviar_imagens(s):
+    """Troca as imagens grandes por copias do tamanho em que serao impressas."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("   (Pillow nao instalado: as imagens vao em tamanho cheio)")
+        return s
+
+    saida = os.path.join(BUILD, "img")
+    os.makedirs(saida, exist_ok=True)
+
+    galeria = re.search(r'<div class="galeria">.*?</div>\s*</section>', s, flags=re.S)
+    faixa = (galeria.start(), galeria.end()) if galeria else (-1, -1)
+
+    def por_imagem(m):
+        largura = LARGURA_GALERIA if faixa[0] <= m.start() < faixa[1] else LARGURA_PRINT
+        src = m.group(1)
+        if src.startswith(("http:", "https:", "data:")):
+            return m.group(0)
+
+        origem = os.path.join(AQUI, src)
+        if not os.path.exists(origem):
+            return m.group(0)
+
+        # o que pesa no PDF nao e o arquivo e sim o numero de pixels: o
+        # Chrome descompacta tudo antes de embutir
+        with Image.open(origem) as medir:
+            if medir.width <= largura:
+                return m.group(0)
+
+        nome = re.sub(r"[^A-Za-z0-9_.-]", "_", src).rsplit(".", 1)[0] + "-%d.jpg" % largura
+        destino = os.path.join(saida, nome)
+
+        if not os.path.exists(destino) or os.path.getmtime(destino) < os.path.getmtime(origem):
+            im = Image.open(origem)
+            # o perfil de cor vai junto: sem ele as fotos HDR do celular
+            # saem com as cores trocadas
+            icc = im.info.get("icc_profile")
+            im = im.convert("RGB")
+            if im.width > largura:
+                altura = round(im.height * largura / im.width)
+                im = im.resize((largura, altura), Image.LANCZOS)
+            im.save(destino, quality=90, optimize=True, progressive=True,
+                    **({"icc_profile": icc} if icc else {}))
+
+        return m.group(0).replace('src="%s"' % src, 'src=".build/img/%s"' % nome)
+
+    return re.sub(r'<img\b[^>]*\bsrc="([^"]+)"[^>]*>', por_imagem, s)
 
 
 def main():
