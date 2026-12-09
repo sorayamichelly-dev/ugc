@@ -121,7 +121,9 @@ def envolver_capas(s):
                       lambda i: f'<a class="shot" href="{link.group(1)}" target="_blank" '
                                 f'rel="noopener"><img class="capa"{i.group(1)}></a>',
                       bloco)
-    return re.sub(r'<figure class="clip">.*?</figure>', por_clipe, s, flags=re.S)
+    # o figure pode trazer um id (ancora de uma marca da faixa), entao o
+    # padrao precisa aceitar atributos depois da classe
+    return re.sub(r'<figure class="clip"[^>]*>.*?</figure>', por_clipe, s, flags=re.S)
 
 
 def main():

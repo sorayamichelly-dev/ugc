@@ -47,6 +47,8 @@
 
   /* o salto para a ancora para abaixo da barra fixa */
   [id] { scroll-margin-top: var(--barra); }
+  /* o video ganha uma folga extra para o quadro inteiro ficar visivel */
+  .clip[id] { scroll-margin-top: calc(var(--barra) + 18px); }
 
   body {
     background: var(--ground);
@@ -430,7 +432,8 @@
   }
 
   .marcas-pista.loop:hover .marcas-lista,
-  .marcas-pista.loop:focus-within .marcas-lista {
+  .marcas-pista.loop:focus-within .marcas-lista,
+  .marcas-pista.loop.parado .marcas-lista {
     animation-play-state: paused;
   }
 
@@ -455,6 +458,44 @@
     place-items: center;
     box-shadow: 4px 4px 0 var(--ink);
     overflow: hidden;
+  }
+
+  /* a marca que ja tem video vira botao: leva direto para o clipe dela */
+  .marca.link {
+    transition: transform .14s ease, box-shadow .14s ease;
+  }
+
+  .marca.link a {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 50%;
+  }
+
+  .marca.link:hover,
+  .marca.link:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--berry);
+  }
+
+  .marca.link a:focus-visible {
+    outline: 3px solid var(--berry);
+    outline-offset: 3px;
+  }
+
+  /* ao chegar no video pelo logo, o quadro pisca para a pessoa achar o clipe */
+  @keyframes clip-chegada {
+    from { outline-color: var(--tangerine); }
+    to { outline-color: rgba(0, 0, 0, 0); }
+  }
+
+  .clip:target .frame {
+    outline: 4px solid var(--tangerine);
+    outline-offset: 5px;
+    animation: clip-chegada 1.3s ease-out 2 both;
   }
 
   .marca span {
@@ -1413,17 +1454,17 @@
 
       <div class="marcas-pista">
       <ul class="marcas-lista">
-        <li class="marca"><img src="logo-simple.png" alt="Simple Organic" width="460" height="96" loading="lazy"></li>
-        <li class="marca"><img src="logo-lux.png" alt="LUX" width="460" height="173" loading="lazy"></li>
-        <li class="marca"><img src="logo-letty.png" alt="Letty Cosméticos" width="460" height="118" loading="lazy"></li>
+        <li class="marca link"><a href="#v-simple" aria-label="Ver o vídeo da Simple Organic"><img src="logo-simple.png" alt="Simple Organic" width="460" height="96" loading="lazy"></a></li>
+        <li class="marca link"><a href="#v-lux" aria-label="Ver o vídeo da LUX"><img src="logo-lux.png" alt="LUX" width="460" height="173" loading="lazy"></a></li>
+        <li class="marca link"><a href="#v-letty" aria-label="Ver o vídeo da Letty"><img src="logo-letty.png" alt="Letty Cosméticos" width="460" height="118" loading="lazy"></a></li>
         <li class="marca detalhado"><img src="logo-gold-spell.png" alt="By Gold Spell Co." width="460" height="454" loading="lazy"></li>
         <li class="marca"><img src="logo-forever-liss.png" alt="Forever Liss Professional" width="460" height="382" loading="lazy"></li>
-      <li class="marca"><img src="logo-rexona.png" alt="Rexona" width="460" height="452" loading="lazy"></li>
-      <li class="marca"><img src="logo-boticario.png" alt="Grupo Boticário" width="460" height="149" loading="lazy"></li>
-      <li class="marca"><img src="logo-enxovaly.png" alt="Enxovaly" width="460" height="147" loading="lazy"></li>
-      <li class="marca"><img src="logo-polea.png" alt="Polea Care" width="460" height="171" loading="lazy"></li>
+      <li class="marca link"><a href="#v-rexona" aria-label="Ver o vídeo da Rexona"><img src="logo-rexona.png" alt="Rexona" width="460" height="452" loading="lazy"></a></li>
+      <li class="marca link"><a href="#v-boticario" aria-label="Ver o vídeo do Grupo Boticário"><img src="logo-boticario.png" alt="Grupo Boticário" width="460" height="149" loading="lazy"></a></li>
+      <li class="marca link"><a href="#v-enxovaly" aria-label="Ver o vídeo da Enxovaly"><img src="logo-enxovaly.png" alt="Enxovaly" width="460" height="147" loading="lazy"></a></li>
+      <li class="marca link"><a href="#v-polea" aria-label="Ver o vídeo da Polea Care"><img src="logo-polea.png" alt="Polea Care" width="460" height="171" loading="lazy"></a></li>
       <li class="marca"><img src="logo-pantene.png" alt="Pantene Pro-V" width="460" height="290" loading="lazy"></li>
-      <li class="marca"><img src="logo-mrv.png" alt="MRV" width="460" height="132" loading="lazy"></li>
+      <li class="marca link"><a href="#v-mrv" aria-label="Ver o vídeo da MRV"><img src="logo-mrv.png" alt="MRV" width="460" height="132" loading="lazy"></a></li>
       </ul>
       </div>
     </div>
@@ -1439,7 +1480,7 @@
     </div>
 
     <div class="reel">
-      <figure class="clip">
+      <figure class="clip" id="v-rexona">
         <div class="frame frame-a">
           <video src="rexona.mp4" poster="rexona-capa.jpg" preload="none" playsinline controls
                  aria-label="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe"></video>
@@ -1456,7 +1497,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-boticario">
         <div class="frame frame-b">
           <video src="boticario.mp4" poster="boticario-capa.jpg" preload="none" playsinline controls
                  aria-label="Revendedores Grupo Boticário — campanha de cadastro na Black Friday"></video>
@@ -1473,7 +1514,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-letty">
         <div class="frame frame-c">
           <video src="letty.mp4" poster="letty-capa.jpg" preload="none" playsinline controls
                  aria-label="Letty — blush líquido, publi com cupom"></video>
@@ -1490,7 +1531,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-lux">
         <div class="frame frame-d">
           <video src="lux.mp4" poster="lux-capa.jpg" preload="none" playsinline controls
                  aria-label="LUX — demonstração do lançamento do sabonete líquido corporal"></video>
@@ -1608,7 +1649,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-simple">
         <div class="frame frame-a">
           <video src="simple-organic.mp4" poster="simple-organic-capa.jpg" preload="none" playsinline controls
                  aria-label="Simple Organic — unboxing dos produtos de skincare"></video>
@@ -1642,7 +1683,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-polea">
         <div class="frame frame-b">
           <video src="polea.mp4" poster="polea-capa.jpg" preload="none" playsinline controls
                  aria-label="Polea Care — perfume Aurora"></video>
@@ -1713,7 +1754,7 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-mrv">
         <div class="frame frame-c">
           <video src="mrv.mp4" poster="mrv-capa.jpg" preload="none" playsinline controls
                  aria-label="MRV — campanha de simulação de financiamento"></video>
@@ -1771,7 +1812,7 @@
 
     <h3 class="nicho-faixa" id="maternidade">Maternidade <small>gestação, bebê e rotina de mãe</small></h3>
     <div class="reel">
-      <figure class="clip">
+      <figure class="clip" id="v-enxovaly">
         <div class="frame frame-d">
           <video src="enxovaly.mp4" poster="enxovaly-capa.jpg" preload="none" playsinline controls
                  aria-label="Enxovaly — aplicativo de lista de enxoval"></video>
@@ -1939,6 +1980,24 @@
 <script>
   /* duplica a fileira de marcas para ela girar sem fim; se o JS nao rodar,
      a faixa continua sendo uma fileira que rola com o dedo */
+  /* a barra muda de altura conforme a largura e o idioma; medindo ela de
+     verdade, o link nunca para com o titulo escondido atras dela */
+  (function () {
+    var topo = document.querySelector('.topbar');
+    if (!topo) return;
+
+    function medir() {
+      document.documentElement.style.setProperty('--barra', topo.offsetHeight + 'px');
+    }
+
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(medir); }
+    /* trocar de idioma muda o tamanho dos rotulos e, as vezes, a altura */
+    if (window.ResizeObserver) { new ResizeObserver(medir).observe(topo); }
+  })();
+
   (function () {
     var pista = document.querySelector('.marcas-pista');
     var lista = pista && pista.querySelector('.marcas-lista');
@@ -1951,10 +2010,22 @@
       var copia = item.cloneNode(true);
       copia.classList.add('clone');
       copia.setAttribute('aria-hidden', 'true');
+      copia.querySelectorAll('a').forEach(function (link) {
+        link.setAttribute('tabindex', '-1');
+      });
       lista.appendChild(copia);
     });
 
     pista.classList.add('loop');
+
+    /* no celular nao existe passar o mouse: ao encostar, a fileira para
+       alguns segundos para dar tempo de acertar o logo */
+    var volta;
+    pista.addEventListener('touchstart', function () {
+      pista.classList.add('parado');
+      clearTimeout(volta);
+      volta = setTimeout(function () { pista.classList.remove('parado'); }, 7000);
+    }, { passive: true });
   })();
 </script>
 
