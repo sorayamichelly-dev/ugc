@@ -398,6 +398,11 @@
   /* a faixa corre na horizontal em vez de empilhar fileiras: assim cabem
      circulos maiores e cada logo da para ler de longe */
   .marcas-pista {
+    /* sem isso, um toque no celular comeca a selecionar o titulo e o logo,
+       e aparecem as alcinhas azuis em cima da faixa */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -428,7 +433,7 @@
 
   .marcas-pista.loop .marcas-lista {
     justify-content: flex-start;
-    animation: marcas-desliza 46s linear infinite;
+    animation: marcas-desliza 26s linear infinite;
   }
 
   .marcas-pista.loop:hover .marcas-lista,
@@ -510,6 +515,7 @@
      a marca quadrada e a marca comprida ocupam o circulo do mesmo jeito, em
      vez de uma encher tudo e a outra virar um fiozinho */
   .marca img {
+    -webkit-user-drag: none;
     width: 78%;
     height: 46%;
     object-fit: contain;
@@ -2034,14 +2040,24 @@
 
     pista.classList.add('loop');
 
-    /* no celular nao existe passar o mouse: ao encostar, a fileira para
-       alguns segundos para dar tempo de acertar o logo */
+    /* no celular nao existe passar o mouse: a fileira para enquanto o dedo
+       esta encostado e volta a andar assim que solta, em vez de ficar
+       congelada depois de um toque */
     var volta;
-    pista.addEventListener('touchstart', function () {
-      pista.classList.add('parado');
+
+    function segura() {
       clearTimeout(volta);
-      volta = setTimeout(function () { pista.classList.remove('parado'); }, 7000);
-    }, { passive: true });
+      pista.classList.add('parado');
+    }
+
+    function solta() {
+      clearTimeout(volta);
+      volta = setTimeout(function () { pista.classList.remove('parado'); }, 400);
+    }
+
+    pista.addEventListener('touchstart', segura, { passive: true });
+    pista.addEventListener('touchend', solta, { passive: true });
+    pista.addEventListener('touchcancel', solta, { passive: true });
   })();
 </script>
 
