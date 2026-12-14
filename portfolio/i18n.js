@@ -81,7 +81,7 @@ const EN = {
     'Shall we turn products into <span class="said">real experiences</span>?',
   'Bora conversar': 'Let’s talk',
   'Baixar mídia kit': 'Download media kit',
-  'PDF · 7 páginas': 'PDF · 7 pages',
+  'PDF · 6 páginas': 'PDF · 6 pages',
 
   '32 anos': '32 years old',
   'Mãe do Levi': 'Levi’s mom',
@@ -273,7 +273,7 @@ const EN = {
 
   /* rodape */
   'Soraya Oliveira · Portfólio UGC': 'Soraya Oliveira · UGC Portfolio',
-  'Novembro de 2026': 'November 2026',
+  'Dezembro de 2026': 'December 2026',
 };
 
 const TITULO = { pt: 'Soraya Oliveira UGC', en: 'Soraya Oliveira · UGC Creator' };
