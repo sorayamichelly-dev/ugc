@@ -176,6 +176,7 @@ const EN = {
   'Blush líquido · maquiagem': 'Liquid blush · makeup',
   'Pantene Diamond Glow': 'Pantene Diamond Glow',
   'Teste e resultado · cabelo': 'Test and result · hair',
+  'Rotina de verão · skincare': 'Summer routine · skincare',
   'Polea Care': 'Polea Care',
   'Perfume Aurora · fragrância': 'Aurora perfume · fragrance',
   'MRV': 'MRV',
