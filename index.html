@@ -262,6 +262,12 @@
   .cupom.simple { background: var(--lilac-soft); }
   .cupom.polea { background: var(--sky-soft); }
   .cupom.neutrogena { background: var(--mint-soft); }
+  .cupom.forever { background: var(--tangerine-soft); }
+
+  /* nome comprido + codigo comprido nao cabiam na mesma linha e o nome da
+     marca quebrava em duas; aqui os dois encolhem um pouco e cabem */
+  .cupom.codigo-longo { font-size: clamp(14px, 3.6vw, 16px); }
+  .cupom.codigo-longo .cupom-codigo { font-size: clamp(10.5px, 2.9vw, 13px); letter-spacing: 0.03em; }
 
   .cupom-codigo {
     font-family: var(--mono);
@@ -390,6 +396,12 @@
       <button class="cupom neutrogena" type="button" data-codigo="NTG10">
         <span>Neutrogena</span>
         <span class="cupom-codigo">NTG10</span>
+        <span class="cupom-acao">copiar</span>
+      </button>
+
+      <button class="cupom forever codigo-longo" type="button" data-codigo="FLSORAYAAOLIROUTINE">
+        <span>Forever Liss</span>
+        <span class="cupom-codigo">FLSORAYAAOLIROUTINE</span>
         <span class="cupom-acao">copiar</span>
       </button>
     </div>
