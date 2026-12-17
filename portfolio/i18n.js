@@ -177,6 +177,8 @@ const EN = {
   'Pantene Diamond Glow': 'Pantene Diamond Glow',
   'Teste e resultado · cabelo': 'Test and result · hair',
   'Rotina de verão · skincare': 'Summer routine · skincare',
+  'SBP Repelente Elétrico': 'SBP Electric Repellent',
+  'Preparativos de fim de ano · casa': 'Year-end preparations · home',
   'Polea Care': 'Polea Care',
   'Perfume Aurora · fragrância': 'Aurora perfume · fragrance',
   'MRV': 'MRV',
