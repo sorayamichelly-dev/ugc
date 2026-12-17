@@ -81,7 +81,7 @@ const EN = {
     'Shall we turn products into <span class="said">real experiences</span>?',
   'Bora conversar': 'Let’s talk',
   'Baixar mídia kit': 'Download media kit',
-  'PDF · 6 páginas': 'PDF · 6 pages',
+  'PDF · 7 páginas': 'PDF · 7 pages',
 
   '32 anos': '32 years old',
   'Mãe do Levi': 'Levi’s mom',
