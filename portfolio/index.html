@@ -1045,7 +1045,8 @@
 
   .galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* oito fotos: quatro e quatro fecham melhor que tres, tres e duas */
+    grid-template-columns: repeat(4, 1fr);
     gap: clamp(16px, 2.4vw, 24px);
   }
 
