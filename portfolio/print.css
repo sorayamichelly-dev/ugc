@@ -191,22 +191,44 @@ h1, h2, h3 { break-after: avoid; }
    linha, que se divide direito. A largura e fixa em pixel para a legenda
    de um card nao invadir o vizinho.
    Largura util da folha: 714px. */
-#videos { overflow: visible; }
-#videos .segmento + .segmento { margin-top: 6px; }
+#videos { overflow: visible; font-size: 0; }
 .nicho-faixa { break-after: avoid; }
+
+/* os segmentos pequenos tem dois videos cada e deixavam meia folha vazia
+   ao lado. Agora cada um e um bloco em linha de meia largura, entao eles
+   se encaixam dois a dois e o PDF perde duas paginas. Beleza, que tem
+   treze videos, continua ocupando a largura inteira. */
+#videos .segmento {
+  display: inline-block;
+  vertical-align: top;
+  width: 33.2%;
+  padding-right: 10px;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+}
+#videos #bloco-beleza { display: block; width: 100%; padding-right: 0; }
 
 #videos .reel { display: block; font-size: 0; margin-inline: -3px; }
 #videos .clip {
   display: inline-block;
   vertical-align: top;
-  width: 96px;
-  margin: 0 3px 10px;
+  width: 94px;
+  margin: 0 3px 8px;
   font-size: 14.5px;
   break-inside: avoid;
 }
-#videos .clip .frame { width: 96px; height: 171px; max-width: none; margin: 0 auto 6px; }
+#videos .clip .frame { width: 94px; height: 167px; max-width: none; margin: 0 auto 6px; }
 #bloco-beleza .clip,
-#bloco-beleza .clip .frame { width: 96px; }
+#bloco-beleza .clip .frame { width: 94px; }
+
+/* nos segmentos de meia-coluna o card encolhe, senao o segundo nao cabe
+   ao lado do primeiro e a coluna fica com um card embaixo do outro */
+#videos .segmento:not(#bloco-beleza) .reel { display: flex; flex-wrap: wrap; gap: 6px; margin-inline: 0; }
+#videos .segmento:not(#bloco-beleza) .clip { width: 82px; margin: 0; }
+#videos .segmento:not(#bloco-beleza) .clip .frame { width: 82px; height: 146px; }
+#videos .segmento:not(#bloco-beleza) .clip-title { font-size: 11px; }
+#videos .segmento:not(#bloco-beleza) .clip-sub { font-size: 7.5px; }
+#videos .segmento:not(#bloco-beleza) .clip-tambem { font-size: 7px; }
 #videos .clip-convite { display: block; width: 100%; }
 #videos .clip-convite .frame { width: 100%; height: 62px; }
 
