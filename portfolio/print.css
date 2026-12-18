@@ -83,7 +83,7 @@ section { padding-block: 16px; }
    longo, cobria um terco do cartao de 94px; nos melhores ela fica, porque
    ali as categorias vem misturadas */
 #videos .clip .frame-tag { display: none; }
-#melhores .clip .frame-tag { font-size: 9px; letter-spacing: 0.06em; top: 8px; right: 8px; padding: 3px 8px 4px; border-width: 2px; max-width: 76%; text-align: center; line-height: 1.15; }
+#destaque .clip .frame-tag { font-size: 9px; letter-spacing: 0.06em; top: 8px; right: 8px; padding: 3px 8px 4px; border-width: 2px; max-width: 76%; text-align: center; line-height: 1.15; }
 .clip { gap: 7px; }
 .clip-title { font-size: 13px; }
 .clip-sub { font-size: 8.5px; }
@@ -145,18 +145,39 @@ h1, h2, h3 { break-after: avoid; }
    pequenos demais para serem lidos no papel */
 .marcas-lista { display: grid; grid-template-columns: repeat(7, max-content); justify-content: center; gap: 14px 12px; width: auto; }
 .marca span { font-size: 11px; }
-#melhores { break-before: page; padding-top: 24px; }
+#destaque { break-before: page; padding-top: 24px; }
 /* as fotos seguem na mesma folha da faixa "sua marca aqui", que sozinha
    ocuparia uma pagina inteira */
 #fotos { padding-top: 20px; }
 /* o "sobre" segue logo abaixo da capa, que sem a ficha tecnica sobraria vazia */
 #sobre { padding-top: 16px; }
-/* os quatro melhores sao o destaque da folha, entao vem maiores; a lista
-   por nicho continua logo abaixo em vez de abrir pagina quase vazia */
-#melhores .reel { grid-template-columns: repeat(4, 1fr); }
-#melhores .clip .frame { max-width: 168px; }
-#melhores .clip-title { font-size: 20px; }
-#melhores .clip-sub, #melhores .clip-link { font-size: 11.5px; }
+/* os seis destaques sao a vitrine da folha, entao vem maiores; a lista
+   por segmento continua logo abaixo em vez de abrir pagina quase vazia */
+#destaque .reel { grid-template-columns: repeat(6, 1fr); max-width: none; gap: 10px; }
+#destaque .clip .frame { max-width: 112px; }
+#destaque .clip-title { font-size: 14px; }
+#destaque .clip-sub, #destaque .clip-link { font-size: 9px; }
+
+/* a dica de arrastar so existe no celular */
+.arraste { display: none !important; }
+
+/* a lista de servicos fecha a folha em duas colunas */
+.servicos { column-gap: 26px; }
+.servico { padding: 9px 0 10px; }
+.serv-nome { font-size: 13px; }
+.serv-desc { font-size: 10.5px; line-height: 1.4; }
+.serv-num { font-size: 9px; padding-top: 3px; }
+.servicos-foot { font-size: 19px; margin-top: 16px; }
+#servicos { padding-top: 10px; }
+
+/* os segmentos pequenos deixavam meia folha vazia ao lado: no papel a
+   lista corre em duas colunas de jornal e os blocos se encaixam */
+#videos { column-count: 2; column-gap: 22px; }
+#videos .head { column-span: all; }
+.nicho-faixa { break-inside: avoid; break-after: avoid; }
+#videos .reel { grid-template-columns: repeat(3, 1fr); gap: 9px; break-inside: avoid; }
+#videos .clip .frame { max-width: 104px; }
+#videos .reel-convite { break-inside: avoid; }
 #videos { padding-top: 10px; }
 .nicho-faixa { font-size: 23px; margin: 15px 0 9px; break-after: avoid; }
 .nicho-faixa:first-of-type { margin-top: 2px; }

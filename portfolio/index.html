@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soraya Oliveira UGC</title>
+<title>Soraya Oliveira · Criadora UGC</title>
+<meta name="description" content="Portfólio de Soraya Oliveira, criadora UGC: vídeos e fotografias de produto para marcas de beleza, casa, alimentação, moda, maternidade, varejo, aplicativos e serviços.">
+<meta name="author" content="Soraya Oliveira">
+<meta name="theme-color" content="#4A1526">
+<link rel="canonical" href="https://sorayamichelly-dev.github.io/ugc/portfolio/">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Soraya Oliveira · Criadora UGC">
+<meta property="og:title" content="Soraya Oliveira · Criadora UGC">
+<meta property="og:description" content="Eu crio o conteúdo que gostaria de assistir antes de comprar. Vídeos e fotografias de produto para marcas.">
+<meta property="og:url" content="https://sorayamichelly-dev.github.io/ugc/portfolio/">
+<meta property="og:image" content="https://sorayamichelly-dev.github.io/ugc/portfolio/soraya.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1250">
+<meta property="og:image:alt" content="Soraya Oliveira, criadora de conteúdo UGC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soraya Oliveira · Criadora UGC">
+<meta name="twitter:description" content="Eu crio o conteúdo que gostaria de assistir antes de comprar.">
+<meta name="twitter:image" content="https://sorayamichelly-dev.github.io/ugc/portfolio/soraya.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Karla:wght@400;500;700&display=swap">
@@ -1303,6 +1322,220 @@
     .polaroid figcaption { font-size: 21px; }
   }
 
+
+  /* ===================================================================
+     v2 — evolucao de 12/2026: capa sob demanda, prateleira de destaque,
+     conteudos por segmento, servicos, resultados (oculto) e ajustes de
+     celular. Mesma paleta, mesmas fontes, mesma colagem.
+     =================================================================== */
+
+  /* a capa agora e uma imagem com loading preguicoso: so baixa quando
+     chega perto da tela, e sai de cena quando o video comeca */
+  .frame .capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+    transition: opacity .2s ease;
+  }
+  .frame.tocou .capa { opacity: 0; pointer-events: none; }
+  .frame video { z-index: 0; }
+
+  /* papel na capa, logo abaixo do nome */
+  .hero-papel {
+    font-family: var(--mono);
+    font-size: clamp(10.5px, 2.5vw, 12.5px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #E8BFAE;
+    margin-top: 12px;
+  }
+
+  /* seis destaques, duas fileiras de tres, sem card gigante */
+  .reel-destaque {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+
+  /* dica de arrastar: aparece so quando a fileira corre de lado */
+  .arraste {
+    display: none;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-left: auto;
+  }
+
+  /* quando o conteudo serve a mais de um segmento */
+  .clip-tambem {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- o que posso criar ---------- */
+  .servicos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: clamp(26px, 4vw, 52px);
+  }
+  .servico {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    row-gap: 3px;
+    padding: 15px 0 16px;
+    border-top: 2px dashed var(--line);
+  }
+  .servicos > .servico:nth-child(1),
+  .servicos > .servico:nth-child(2) { border-top: none; padding-top: 0; }
+  .serv-num {
+    grid-row: 1 / span 2;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--berry);
+    padding-top: 5px;
+  }
+  .serv-nome {
+    font-family: var(--poster);
+    text-transform: uppercase;
+    font-size: clamp(15px, 1.9vw, 19px);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+  .serv-desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .servicos-foot {
+    margin-top: 26px;
+    font-family: var(--hand);
+    font-size: clamp(20px, 3vw, 26px);
+    color: var(--berry);
+  }
+
+  /* ---------- resultados e feedbacks (pronto, oculto) ---------- */
+  .resultados { display: grid; gap: clamp(18px, 2.6vw, 26px); }
+  .depo {
+    margin: 0;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: clamp(20px, 3vw, 30px);
+  }
+  .depo blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2.4vw, 25px);
+    line-height: 1.3;
+  }
+  .depo figcaption { margin-top: 14px; display: grid; gap: 2px; }
+  .depo-nome { font-family: var(--poster); text-transform: uppercase; font-size: 15px; }
+  .depo-cargo { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-2); }
+  .numeros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0; }
+  .numero {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 15px 16px 16px;
+    display: grid;
+    gap: 3px;
+    align-content: start;
+  }
+  .numero dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .numero dd { margin: 0; font-family: var(--poster); font-size: 30px; line-height: 1; }
+  .numero p { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin: 0; }
+
+  /* ---------- acoes do contato ---------- */
+  .contact-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* ===================== v2 · celular primeiro ===================== */
+
+  /* alvo de toque confortavel em qualquer botao e link */
+  .btn { min-height: 46px; }
+  .atalhos a { min-height: 34px; display: inline-flex; align-items: center; }
+  /* o link do Instagram era uma linha de 19px: ganha area de toque sem
+     mudar de tamanho na tela */
+  .clip-link { display: inline-flex; align-items: center; min-height: 34px; padding-inline: 6px; }
+
+  @media (max-width: 1000px) {
+    .reel-destaque { grid-template-columns: repeat(2, 1fr); }
+    .numeros { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .arraste { display: inline-block; }
+
+    /* catalogo longo no celular vira fileira que corre de lado: cada
+       segmento ocupa uma faixa da tela em vez de trinta cards empilhados */
+    .reel {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 56vw;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: var(--pad);
+      margin-inline: calc(var(--pad) * -1);
+      padding-inline: var(--pad);
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .reel::-webkit-scrollbar { display: none; }
+    .clip { scroll-snap-align: start; }
+    .reel-convite { grid-auto-columns: 74vw; }
+
+    .servicos { grid-template-columns: 1fr; }
+    .servicos > .servico:nth-child(2) { border-top: 2px dashed var(--line); padding-top: 15px; }
+
+    .numeros { grid-template-columns: repeat(2, 1fr); }
+    .contact-acoes .btn { flex: 1 1 100%; justify-content: center; }
+  }
+
+  @media (max-width: 620px) {
+    /* a barra fica em duas fileiras: identidade + idioma, depois atalhos */
+    .topbar .wrap { gap: 8px 10px; padding-block: 8px; }
+    .idioma { margin-left: auto; }
+    .atalhos { gap: 6px; }
+    .hero .wrap { padding-block: 30px 34px; }
+    /* o selo de agenda ganha a propria linha, para os dois botoes
+       ficarem alinhados um debaixo do outro */
+    .hero-actions { flex-wrap: wrap; }
+    .hero-actions .open { flex-basis: 100%; margin-top: 2px; }
+    .head { margin-bottom: 22px; }
+    .clip-title { font-size: 15px; }
+    .clip-sub { font-size: 10px; }
+    .reel { grid-auto-columns: 60vw; }
+    .reel-convite { grid-auto-columns: 78vw; }
+  }
+
+  @media (max-width: 380px) {
+    .reel { grid-auto-columns: 68vw; }
+    .serv-nome { font-size: 14.5px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; animation: none !important; }
@@ -1321,14 +1554,12 @@
     </div>
 
     <nav class="atalhos" aria-label="Seções do portfólio">
-      <a href="#sobre">Sobre</a>
       <a href="#marcas">Marcas</a>
-      <a href="#melhores">Melhores</a>
-      <a href="#beleza">Beleza</a>
-      <a href="#casa">Casa</a>
-      <a href="#moda">Moda</a>
-      <a href="#maternidade">Maternidade</a>
+      <a href="#destaque">Destaque</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#videos">Segmentos</a>
       <a href="#fotos">Fotos</a>
+      <a href="#servicos">Serviços</a>
       <a class="kit-atalho" href="../midia-kit/">Mídia kit ↗</a>
       <a href="#contato" class="cta">Orçamento</a>
     </nav>
@@ -1349,18 +1580,21 @@
 
       <h1 class="poster">Soraya<br>Oliveira</h1>
 
+      <p class="hero-papel">Criadora UGC · nano influenciadora</p>
+
       <p class="hero-frase">
-        Criadora UGC · gente <span class="said">de verdade</span> usando o seu produto.
+        Eu crio o conteúdo que <span class="said">gostaria de assistir</span> antes de comprar.
       </p>
 
       <p class="lede">
-        Eu gravo, edito e entrego o vídeo pronto pra sua marca publicar no feed ou subir
-        como anúncio. Luz de janela, casa real, rotina de mãe.
+        Testo, observo os detalhes e mostro como cada produto funciona na rotina. Produzo
+        vídeos e fotografias para marcas que querem despertar interesse, gerar identificação
+        e ajudar o consumidor a decidir.
       </p>
 
       <div class="hero-actions">
-        <a class="btn sun" href="mailto:soraya.michelly@gmail.com?subject=Or%C3%A7amento%20UGC">Quero um vídeo</a>
-        <a class="btn cream" href="#melhores">Ver meus trabalhos</a>
+        <a class="btn cream" href="#destaque">Ver meus trabalhos</a>
+        <a class="btn sun" href="#contato">Solicitar orçamento</a>
         <span class="open"><i class="blink"></i> Agenda aberta</span>
       </div>
     </div>
@@ -1381,65 +1615,6 @@
 </div>
 
 <main class="wrap">
-
-  <!-- ================= SOBRE ================= -->
-  <section id="sobre">
-    <div class="head">
-      <h2 class="poster">Sobre <span class="said">mim</span></h2>
-      <span class="note">prazer, sou eu!</span>
-    </div>
-
-    <div class="about">
-      <div class="about-texto">
-
-        <div class="pilar">
-          <span class="pilar-num">01 · Quem eu sou</span>
-          <p>
-            Sou Soraya, <strong>32 anos</strong>, <strong>contabilista</strong>, esposa e
-            <strong>mãe do Levi</strong>. Sou <strong>nano influencer</strong> e
-            <strong>UGC creator</strong>. Nas minhas redes eu compartilho vida: rotina,
-            alegrias, desafios, descobertas, inclusive minhas compras. Crio conteúdo
-            profissionalmente desde <strong>2026</strong>, mas há muito tempo compartilho
-            experiências e reviews de forma espontânea. Foi essa naturalidade que construiu
-            uma comunidade que <span class="mark">confia nas minhas indicações</span>.
-          </p>
-        </div>
-
-        <div class="pilar">
-          <span class="pilar-num">02 · O que eu crio</span>
-          <p>
-            Não mostro um produto repetindo características. Coloco ele dentro da vida real e
-            mostro o que ele faz por quem está do outro lado da tela — porque nem tudo está no
-            preço: está na experiência, na praticidade, em resolver um problema ou economizar
-            tempo. Meu conteúdo é uma ponte entre marca e consumidor, e o que eu quero é que a
-            pessoa pense:
-          </p>
-          <blockquote class="fala">Isso faz sentido para a minha vida.</blockquote>
-        </div>
-
-        <div class="convite">
-          <p class="convite-frase">
-            Vamos juntos transformar produtos em <span class="said">experiências reais</span>?
-          </p>
-          <a class="btn sun" href="mailto:soraya.michelly@gmail.com?subject=Parceria%20com%20a%20Soraya">Bora conversar</a>
-        </div>
-
-      </div>
-
-      <div class="chips">
-        <span class="chip">32 anos</span>
-        <span class="chip">Mãe do Levi</span>
-        <span class="chip">Esposa</span>
-        <span class="chip">Contabilista</span>
-        <span class="chip">Criando desde 2026</span>
-        <span class="chip">Rotina real</span>
-        <span class="chip">Indicação de confiança</span>
-        <span class="chip">Comunicação natural</span>
-      </div>
-    </div>
-  </section>
-
-  <hr class="rule-dash">
 
   <!-- ================= MARCAS ================= -->
   <section id="marcas">
@@ -1480,82 +1655,116 @@
 
   <hr class="rule-dash">
 
-  <!-- ================= MELHORES ================= -->
-  <section id="melhores">
+  <!-- ================= TRABALHOS EM DESTAQUE ================= -->
+  <section id="destaque">
     <div class="head">
-      <h2 class="poster">Melhores <span class="said">trabalhos</span></h2>
-      <span class="note">comece por aqui ✦</span>
+      <h2 class="poster">Trabalhos em <span class="said">destaque</span></h2>
+      <span class="note">seis abordagens diferentes ✦</span>
+      <span class="arraste">arraste de lado →</span>
     </div>
 
-    <div class="reel">
-      <figure class="clip" id="v-rexona">
+    <div class="reel reel-destaque">
+      <figure class="clip" id="d-rexona">
         <div class="frame frame-a">
-          <video src="rexona.mp4" poster="rexona-capa.jpg" preload="none" playsinline controls
-                 aria-label="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe"></video>
+          <img class="capa" src="rexona-capa.jpg" alt="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="rexona.mp4" preload="none" playsinline controls aria-label="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Maternidade</span>
           <button class="play" type="button" aria-label="Assistir o manifesto da Rexona">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
         </div>
         <figcaption>
           <span class="clip-title">Rexona</span>
-          <span class="clip-sub">Manifesto de marca · maternidade</span>
+          <span class="clip-sub">Storytelling emocional · maternidade</span>
           <a class="clip-link" href="https://www.instagram.com/reel/DgGf8BrBjil/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
 
-      <figure class="clip" id="v-boticario">
+      <figure class="clip" id="d-boticario">
         <div class="frame frame-b">
-          <video src="boticario.mp4" poster="boticario-capa.jpg" preload="none" playsinline controls
-                 aria-label="Revendedores Grupo Boticário — campanha de cadastro na Black Friday"></video>
+          <img class="capa" src="boticario-capa.jpg" alt="Revendedores Grupo Boticário — campanha de cadastro na Black Friday" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="boticario.mp4" preload="none" playsinline controls aria-label="Revendedores Grupo Boticário — campanha de cadastro na Black Friday"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Tech</span>
+          <span class="frame-tag">Tecnologia</span>
           <button class="play" type="button" aria-label="Assistir a campanha de cadastro do Grupo Boticário">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
         </div>
         <figcaption>
           <span class="clip-title">Grupo Boticário</span>
-          <span class="clip-sub">Campanha de cadastro · renda extra</span>
+          <span class="clip-sub">Campanha de cadastro e conversão</span>
           <a class="clip-link" href="https://www.instagram.com/reel/DgIyhyszd6z/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
 
-      <figure class="clip" id="v-letty">
+      <figure class="clip" id="d-cif">
         <div class="frame frame-c">
-          <video src="letty.mp4" poster="letty-capa.jpg" preload="none" playsinline controls
-                 aria-label="Letty — blush líquido, publi com cupom"></video>
+          <img class="capa" src="cif-capa.jpg" alt="Cif Derrete Gordura e Cif Cremoso — limpeza da fritadeira" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="cif.mp4" preload="none" playsinline controls aria-label="Cif Derrete Gordura e Cif Cremoso — limpeza da fritadeira"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
-          <button class="play" type="button" aria-label="Assistir o vídeo do blush líquido da Letty">
+          <span class="frame-tag">Casa</span>
+          <button class="play" type="button" aria-label="Assistir limpeza da fritadeira com Cif">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
         </div>
         <figcaption>
-          <span class="clip-title">Letty</span>
-          <span class="clip-sub">Blush líquido · maquiagem</span>
-          <a class="clip-link" href="https://www.instagram.com/reel/DfurtBHs3kF/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+          <span class="clip-title">Cif Derrete Gordura</span>
+          <span class="clip-sub">Demonstração · antes e depois</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DeICrFkpcfK/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
 
-      <figure class="clip" id="v-lux">
+      <figure class="clip" id="d-pantene">
         <div class="frame frame-d">
-          <video src="lux.mp4" poster="lux-capa.jpg" preload="none" playsinline controls
-                 aria-label="LUX — demonstração do lançamento do sabonete líquido corporal"></video>
+          <img class="capa" src="pantene-capa.jpg" alt="Pantene Diamond Glow — teste do leave-in e o resultado no cabelo" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="pantene.mp4" preload="none" playsinline controls aria-label="Pantene Diamond Glow — teste do leave-in e o resultado no cabelo"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
-          <button class="play" type="button" aria-label="Assistir a demonstração do lançamento da LUX">
+          <span class="frame-tag">Beleza</span>
+          <button class="play" type="button" aria-label="Assistir o teste do leave-in Pantene Diamond Glow">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
         </div>
         <figcaption>
-          <span class="clip-title">LUX</span>
-          <span class="clip-sub">Demonstração de lançamento · banho</span>
-          <a class="clip-link" href="https://www.instagram.com/reel/De2HKQMpwyJ/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+          <span class="clip-title">Pantene Diamond Glow</span>
+          <span class="clip-sub">Teste de produto e resultado</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DgsPBAQBezl/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
 
+      <figure class="clip" id="d-sbp">
+        <div class="frame frame-e">
+          <img class="capa" src="sbp-capa.jpg" alt="SBP Repelente Elétrico — preparando a casa para receber a família no fim de ano" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="sbp.mp4" preload="none" playsinline controls aria-label="SBP Repelente Elétrico — preparando a casa para receber a família no fim de ano"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Casa</span>
+          <button class="play" type="button" aria-label="Assistir o vídeo do SBP Repelente Elétrico">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">SBP Repelente Elétrico</span>
+          <span class="clip-sub">Produto integrado à rotina</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DhDOHS-s7nI/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="clip" id="d-enxovaly">
+        <div class="frame frame-f">
+          <img class="capa" src="enxovaly-capa.jpg" alt="Enxovaly — aplicativo de lista de enxoval" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="enxovaly.mp4" preload="none" playsinline controls aria-label="Enxovaly — aplicativo de lista de enxoval"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Maternidade</span>
+          <button class="play" type="button" aria-label="Assistir o vídeo do aplicativo Enxovaly">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Enxovaly</span>
+          <span class="clip-sub">Demonstração de aplicativo</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DgM_3HQusAC/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
     </div>
 
     <p class="reel-foot"><span class="tag">Toque no play para assistir aqui mesmo · som incluso</span></p>
@@ -1563,21 +1772,81 @@
 
   <hr class="rule-dash">
 
-  <!-- ================= VÍDEOS POR NICHO ================= -->
-  <section id="videos">
+  <!-- ================= SOBRE ================= -->
+  <section id="sobre">
     <div class="head">
-      <h2 class="poster">Todos os <span class="said">vídeos</span></h2>
-      <span class="note">separados por nicho</span>
+      <h2 class="poster">Sobre <span class="said">mim</span></h2>
+      <span class="note">prazer, sou eu!</span>
     </div>
 
-    <h3 class="nicho-faixa" id="beleza">Beleza e Cuidados Pessoais <small>skincare, cabelo, maquiagem e perfumaria</small></h3>
+    <div class="about">
+      <div class="about-texto">
+
+        <div class="pilar">
+          <span class="pilar-num">01 · Quem eu sou</span>
+          <p>
+            Sou Soraya Oliveira, tenho <strong>32 anos</strong>, sou <strong>contadora</strong>,
+            esposa, <strong>mãe do Levi</strong> e <strong>criadora de conteúdo</strong>.
+          </p>
+          <p>
+            Sou aquela pessoa que pesquisa, compara, lê avaliações e quer entender se o produto
+            <span class="mark">realmente vale a compra</span>. E é justamente esse olhar que levo
+            para os meus conteúdos.
+          </p>
+        </div>
+
+        <div class="pilar">
+          <span class="pilar-num">02 · De onde vem o conteúdo</span>
+          <p>
+            Entre o trabalho, a maternidade e os cuidados comigo e com a casa, encontro
+            situações que também fazem parte da vida de outras mulheres.
+          </p>
+          <p>
+            Na hora de criar, parto de uma pergunta simples:
+          </p>
+          <blockquote class="fala">O que eu gostaria de saber sobre esse produto antes de gastar meu dinheiro com ele?</blockquote>
+        </div>
+
+        <div class="convite">
+          <p class="convite-frase">
+            Quer ver o seu produto <span class="said">com esse olhar</span>?
+          </p>
+          <a class="btn sun" href="#contato">Solicitar orçamento</a>
+        </div>
+
+      </div>
+
+      <div class="chips">
+        <span class="chip">32 anos</span>
+        <span class="chip">Contadora</span>
+        <span class="chip">Esposa</span>
+        <span class="chip">Mãe do Levi</span>
+        <span class="chip">Consumidora criteriosa</span>
+        <span class="chip">Olhar analítico</span>
+        <span class="chip">Rotina real</span>
+        <span class="chip">Comunicação natural</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule-dash">
+
+  <!-- ================= CONTEUDOS POR SEGMENTO ================= -->
+  <section id="videos">
+    <div class="head">
+      <h2 class="poster">Conteúdos por <span class="said">segmento</span></h2>
+      <span class="note">23 vídeos, seis frentes</span>
+      <span class="arraste">arraste de lado →</span>
+    </div>
+
+    <h3 class="nicho-faixa" id="beleza">Beleza e cuidados pessoais <small>skincare, cabelo, maquiagem, perfumaria e banho</small></h3>
     <div class="reel">
-      <figure class="clip">
-        <div class="frame frame-b">
-          <video src="siage.mp4" poster="siage-capa.jpg" preload="none" playsinline controls
-                 aria-label="Siàge Nutri Acid Complex — teste e demonstração do produto"></video>
+      <figure class="clip" id="v-siage">
+        <div class="frame frame-a">
+          <img class="capa" src="siage-capa.jpg" alt="Siàge Nutri Acid Complex — teste e demonstração do produto" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="siage.mp4" preload="none" playsinline controls aria-label="Siàge Nutri Acid Complex — teste e demonstração do produto"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir Siàge Nutri Acid Complex">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1589,12 +1858,12 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
-        <div class="frame frame-c">
-          <video src="purcell.mp4" poster="purcell-capa.jpg" preload="none" playsinline controls
-                 aria-label="Purcell Vitamin Boosting Toner — skincare"></video>
+      <figure class="clip" id="v-purcell">
+        <div class="frame frame-b">
+          <img class="capa" src="purcell-capa.jpg" alt="Purcell Vitamin Boosting Toner — skincare" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="purcell.mp4" preload="none" playsinline controls aria-label="Purcell Vitamin Boosting Toner — skincare"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir Purcell Vitamin Boosting Toner">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1606,12 +1875,12 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
-        <div class="frame frame-d">
-          <video src="skin1004.mp4" poster="skin1004-capa.jpg" preload="none" playsinline controls
-                 aria-label="SKIN1004 Centella — demonstração do produto"></video>
+      <figure class="clip" id="v-skin1004">
+        <div class="frame frame-c">
+          <img class="capa" src="skin1004-capa.jpg" alt="SKIN1004 Centella — demonstração do produto" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="skin1004.mp4" preload="none" playsinline controls aria-label="SKIN1004 Centella — demonstração do produto"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir a demonstração do SKIN1004">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1623,12 +1892,12 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
-        <div class="frame frame-e">
-          <video src="barreira.mp4" poster="barreira-capa.jpg" preload="none" playsinline controls
-                 aria-label="Glory of Soul — rotina de skincare para a barreira cutânea"></video>
+      <figure class="clip" id="v-barreira">
+        <div class="frame frame-d">
+          <img class="capa" src="barreira-capa.jpg" alt="Glory of Soul — rotina de skincare para a barreira cutânea" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="barreira.mp4" preload="none" playsinline controls aria-label="Glory of Soul — rotina de skincare para a barreira cutânea"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir a rotina de barreira cutânea da Glory of Soul">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1640,12 +1909,12 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
-        <div class="frame frame-f">
-          <video src="bioheal.mp4" poster="bioheal-capa.jpg" preload="none" playsinline controls
-                 aria-label="BIOHEAL BOH Probioderm — demonstração do trio de skincare"></video>
+      <figure class="clip" id="v-bioheal">
+        <div class="frame frame-e">
+          <img class="capa" src="bioheal-capa.jpg" alt="BIOHEAL BOH Probioderm — demonstração do trio de skincare" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="bioheal.mp4" preload="none" playsinline controls aria-label="BIOHEAL BOH Probioderm — demonstração do trio de skincare"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir a demonstração do trio da BIOHEAL BOH">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1658,11 +1927,11 @@
       </figure>
 
       <figure class="clip" id="v-simple">
-        <div class="frame frame-a">
-          <video src="simple-organic.mp4" poster="simple-organic-capa.jpg" preload="none" playsinline controls
-                 aria-label="Simple Organic — unboxing dos produtos de skincare"></video>
+        <div class="frame frame-f">
+          <img class="capa" src="simple-organic-capa.jpg" alt="Simple Organic — unboxing dos produtos de skincare" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="simple-organic.mp4" preload="none" playsinline controls aria-label="Simple Organic — unboxing dos produtos de skincare"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir o unboxing da Simple Organic">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1674,12 +1943,12 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
-        <div class="frame frame-b">
-          <video src="abib.mp4" poster="abib-capa.jpg" preload="none" playsinline controls
-                 aria-label="Abib — demonstração do tratamento para olheiras"></video>
+      <figure class="clip" id="v-abib">
+        <div class="frame frame-a">
+          <img class="capa" src="abib-capa.jpg" alt="Abib — demonstração do tratamento para olheiras" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="abib.mp4" preload="none" playsinline controls aria-label="Abib — demonstração do tratamento para olheiras"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir a demonstração do tratamento da Abib">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1693,10 +1962,10 @@
 
       <figure class="clip" id="v-polea">
         <div class="frame frame-b">
-          <video src="polea.mp4" poster="polea-capa.jpg" preload="none" playsinline controls
-                 aria-label="Polea Care — perfume Aurora"></video>
+          <img class="capa" src="polea-capa.jpg" alt="Polea Care — perfume Aurora" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="polea.mp4" preload="none" playsinline controls aria-label="Polea Care — perfume Aurora"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir o vídeo do perfume Aurora da Polea Care">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1709,11 +1978,11 @@
       </figure>
 
       <figure class="clip" id="v-pantene">
-        <div class="frame frame-a">
-          <video src="pantene.mp4" poster="pantene-capa.jpg" preload="none" playsinline controls
-                 aria-label="Pantene Diamond Glow — teste do leave-in e o resultado no cabelo"></video>
+        <div class="frame frame-c">
+          <img class="capa" src="pantene-capa.jpg" alt="Pantene Diamond Glow — teste do leave-in e o resultado no cabelo" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="pantene.mp4" preload="none" playsinline controls aria-label="Pantene Diamond Glow — teste do leave-in e o resultado no cabelo"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir o teste do leave-in Pantene Diamond Glow">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1726,11 +1995,11 @@
       </figure>
 
       <figure class="clip" id="v-neutrogena">
-        <div class="frame frame-b">
-          <video src="neutrogena.mp4" poster="neutrogena-capa.jpg" preload="none" playsinline controls
-                 aria-label="Neutrogena Hydro Boost — hidratação do rosto ao corpo no calor nordestino"></video>
+        <div class="frame frame-d">
+          <img class="capa" src="neutrogena-capa.jpg" alt="Neutrogena Hydro Boost — hidratação do rosto ao corpo no calor nordestino" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="neutrogena.mp4" preload="none" playsinline controls aria-label="Neutrogena Hydro Boost — hidratação do rosto ao corpo no calor nordestino"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir o vídeo do Neutrogena Hydro Boost">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1743,11 +2012,11 @@
       </figure>
 
       <figure class="clip" id="v-foreverliss">
-        <div class="frame frame-c">
-          <video src="forever-liss.mp4" poster="forever-liss-capa.jpg" preload="none" playsinline controls
-                 aria-label="Forever Liss Hello Volume — teste do lançamento e o resultado no cabelo"></video>
+        <div class="frame frame-e">
+          <img class="capa" src="forever-liss-capa.jpg" alt="Forever Liss Hello Volume — teste do lançamento e o resultado no cabelo" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="forever-liss.mp4" preload="none" playsinline controls aria-label="Forever Liss Hello Volume — teste do lançamento e o resultado no cabelo"></video>
           <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Beleza e Cuidados Pessoais</span>
+          <span class="frame-tag">Beleza</span>
           <button class="play" type="button" aria-label="Assistir o vídeo da linha Hello Volume da Forever Liss">
             <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
           </button>
@@ -1758,48 +2027,48 @@
           <a class="clip-link" href="https://www.tiktok.com/@sorayaaoliroutine/video/7720321878233009429" target="_blank" rel="noopener">ver no TikTok ↗</a>
         </figcaption>
       </figure>
+
+      <figure class="clip" id="v-letty">
+        <div class="frame frame-f">
+          <img class="capa" src="letty-capa.jpg" alt="Letty — blush líquido, publi com cupom" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="letty.mp4" preload="none" playsinline controls aria-label="Letty — blush líquido, publi com cupom"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Beleza</span>
+          <button class="play" type="button" aria-label="Assistir o vídeo do blush líquido da Letty">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Letty</span>
+          <span class="clip-sub">Blush líquido · maquiagem</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DfurtBHs3kF/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="clip" id="v-lux">
+        <div class="frame frame-a">
+          <img class="capa" src="lux-capa.jpg" alt="LUX — demonstração do lançamento do sabonete líquido corporal" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="lux.mp4" preload="none" playsinline controls aria-label="LUX — demonstração do lançamento do sabonete líquido corporal"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Beleza</span>
+          <button class="play" type="button" aria-label="Assistir a demonstração do lançamento da LUX">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">LUX</span>
+          <span class="clip-sub">Demonstração de lançamento · banho</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/De2HKQMpwyJ/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
     </div>
 
-    <h3 class="nicho-faixa" id="casa">Casa <small>cozinha, limpeza, eletro e moradia</small></h3>
+    <h3 class="nicho-faixa" id="casa">Casa, limpeza e organização <small>limpeza, cuidado com a casa e rotina doméstica</small></h3>
     <div class="reel">
-      <figure class="clip">
-        <div class="frame frame-c">
-          <video src="elgin-v2.mp4" poster="elgin-capa.jpg" preload="none" playsinline controls
-                 aria-label="Mixer 3 em 1 Elgin — apresentação e unboxing"></video>
-          <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Casa</span>
-          <button class="play" type="button" aria-label="Assistir a apresentação e o unboxing do Mixer Elgin">
-            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
-          </button>
-        </div>
-        <figcaption>
-          <span class="clip-title">Mixer 3 em 1 Elgin</span>
-          <span class="clip-sub">Apresentação e unboxing · cozinha</span>
-          <a class="clip-link" href="https://www.instagram.com/reels/Db6jCrIJIWD/" target="_blank" rel="noopener">ver no Instagram ↗</a>
-        </figcaption>
-      </figure>
-
-      <figure class="clip">
-        <div class="frame frame-d">
-          <video src="donabenta.mp4" poster="donabenta-capa.jpg" preload="none" playsinline controls
-                 aria-label="Dona Benta — receita na cozinha"></video>
-          <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Casa</span>
-          <button class="play" type="button" aria-label="Assistir receita com Dona Benta">
-            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
-          </button>
-        </div>
-        <figcaption>
-          <span class="clip-title">Dona Benta</span>
-          <span class="clip-sub">Receita completa · cozinha</span>
-          <a class="clip-link" href="https://www.instagram.com/reel/Ddho2LRurui/" target="_blank" rel="noopener">ver no Instagram ↗</a>
-        </figcaption>
-      </figure>
-
-      <figure class="clip">
-        <div class="frame frame-e">
-          <video src="cif.mp4" poster="cif-capa.jpg" preload="none" playsinline controls
-                 aria-label="Cif Derrete Gordura e Cif Cremoso — limpeza da fritadeira"></video>
+      <figure class="clip" id="v-cif">
+        <div class="frame frame-a">
+          <img class="capa" src="cif-capa.jpg" alt="Cif Derrete Gordura e Cif Cremoso — limpeza da fritadeira" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="cif.mp4" preload="none" playsinline controls aria-label="Cif Derrete Gordura e Cif Cremoso — limpeza da fritadeira"></video>
           <span class="tape" aria-hidden="true"></span>
           <span class="frame-tag">Casa</span>
           <button class="play" type="button" aria-label="Assistir limpeza da fritadeira com Cif">
@@ -1813,27 +2082,10 @@
         </figcaption>
       </figure>
 
-      <figure class="clip" id="v-mrv">
-        <div class="frame frame-c">
-          <video src="mrv.mp4" poster="mrv-capa.jpg" preload="none" playsinline controls
-                 aria-label="MRV — campanha de simulação de financiamento"></video>
-          <span class="tape" aria-hidden="true"></span>
-          <span class="frame-tag">Casa</span>
-          <button class="play" type="button" aria-label="Assistir a campanha de simulação da MRV">
-            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
-          </button>
-        </div>
-        <figcaption>
-          <span class="clip-title">MRV</span>
-          <span class="clip-sub">Campanha de simulação · imóveis</span>
-          <a class="clip-link" href="https://www.instagram.com/reel/DgufLhCxEX_/" target="_blank" rel="noopener">ver no Instagram ↗</a>
-        </figcaption>
-      </figure>
-
       <figure class="clip" id="v-sbp">
-        <div class="frame frame-a">
-          <video src="sbp.mp4" poster="sbp-capa.jpg" preload="none" playsinline controls
-                 aria-label="SBP Repelente Elétrico — preparando a casa para receber a família no fim de ano"></video>
+        <div class="frame frame-b">
+          <img class="capa" src="sbp-capa.jpg" alt="SBP Repelente Elétrico — preparando a casa para receber a família no fim de ano" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="sbp.mp4" preload="none" playsinline controls aria-label="SBP Repelente Elétrico — preparando a casa para receber a família no fim de ano"></video>
           <span class="tape" aria-hidden="true"></span>
           <span class="frame-tag">Casa</span>
           <button class="play" type="button" aria-label="Assistir o vídeo do SBP Repelente Elétrico">
@@ -1848,12 +2100,50 @@
       </figure>
     </div>
 
-    <h3 class="nicho-faixa" id="moda">Moda <small>provador, look e acessório</small></h3>
+    <h3 class="nicho-faixa" id="alimentacao">Alimentação e varejo <small>cozinha, receita e eletro</small></h3>
     <div class="reel">
-      <figure class="clip">
+      <figure class="clip" id="v-donabenta">
         <div class="frame frame-a">
-          <video src="shein.mp4" poster="shein-capa.jpg" preload="none" playsinline controls
-                 aria-label="Shein — looks novos"></video>
+          <img class="capa" src="donabenta-capa.jpg" alt="Dona Benta — receita na cozinha" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="donabenta.mp4" preload="none" playsinline controls aria-label="Dona Benta — receita na cozinha"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Alimentação</span>
+          <button class="play" type="button" aria-label="Assistir receita com Dona Benta">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Dona Benta</span>
+          <span class="clip-sub">Receita completa · cozinha</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/Ddho2LRurui/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="clip" id="v-elginv2">
+        <div class="frame frame-b">
+          <img class="capa" src="elgin-capa.jpg" alt="Mixer 3 em 1 Elgin — apresentação e unboxing" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="elgin-v2.mp4" preload="none" playsinline controls aria-label="Mixer 3 em 1 Elgin — apresentação e unboxing"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Alimentação</span>
+          <button class="play" type="button" aria-label="Assistir a apresentação e o unboxing do Mixer Elgin">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Mixer 3 em 1 Elgin</span>
+          <span class="clip-sub">Apresentação e unboxing · cozinha</span>
+          <span class="clip-tambem">também em Casa, limpeza e organização</span>
+          <a class="clip-link" href="https://www.instagram.com/reels/Db6jCrIJIWD/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="nicho-faixa" id="moda">Moda e acessórios <small>provador, look e caimento</small></h3>
+    <div class="reel">
+      <figure class="clip" id="v-shein">
+        <div class="frame frame-a">
+          <img class="capa" src="shein-capa.jpg" alt="Shein — looks novos" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="shein.mp4" preload="none" playsinline controls aria-label="Shein — looks novos"></video>
           <span class="tape" aria-hidden="true"></span>
           <span class="frame-tag">Moda</span>
           <button class="play" type="button" aria-label="Assistir os looks da Shein">
@@ -1867,10 +2157,10 @@
         </figcaption>
       </figure>
 
-      <figure class="clip">
+      <figure class="clip" id="v-sheinprovador">
         <div class="frame frame-b">
-          <video src="shein-provador.mp4" poster="shein-provador-capa.jpg" preload="none" playsinline controls
-                 aria-label="Shein — provador, como as peças ficam no corpo"></video>
+          <img class="capa" src="shein-provador-capa.jpg" alt="Shein — provador, como as peças ficam no corpo" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="shein-provador.mp4" preload="none" playsinline controls aria-label="Shein — provador, como as peças ficam no corpo"></video>
           <span class="tape" aria-hidden="true"></span>
           <span class="frame-tag">Moda</span>
           <button class="play" type="button" aria-label="Assistir o provador da Shein">
@@ -1883,15 +2173,32 @@
           <a class="clip-link" href="https://www.instagram.com/reel/DfS2gaOxBY2/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
-
     </div>
 
-    <h3 class="nicho-faixa" id="maternidade">Maternidade <small>gestação, bebê e rotina de mãe</small></h3>
+    <h3 class="nicho-faixa" id="maternidade">Maternidade e família <small>gestação, bebê e rotina de mãe</small></h3>
     <div class="reel">
+      <figure class="clip" id="v-rexona">
+        <div class="frame frame-a">
+          <img class="capa" src="rexona-capa.jpg" alt="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="rexona.mp4" preload="none" playsinline controls aria-label="Rexona — manifesto sobre voltar a trabalhar depois de ser mãe"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Maternidade</span>
+          <button class="play" type="button" aria-label="Assistir o manifesto da Rexona">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Rexona</span>
+          <span class="clip-sub">Manifesto de marca · maternidade</span>
+          <span class="clip-tambem">também em Beleza e cuidados pessoais</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DgGf8BrBjil/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+
       <figure class="clip" id="v-enxovaly">
-        <div class="frame frame-d">
-          <video src="enxovaly.mp4" poster="enxovaly-capa.jpg" preload="none" playsinline controls
-                 aria-label="Enxovaly — aplicativo de lista de enxoval"></video>
+        <div class="frame frame-b">
+          <img class="capa" src="enxovaly-capa.jpg" alt="Enxovaly — aplicativo de lista de enxoval" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="enxovaly.mp4" preload="none" playsinline controls aria-label="Enxovaly — aplicativo de lista de enxoval"></video>
           <span class="tape" aria-hidden="true"></span>
           <span class="frame-tag">Maternidade</span>
           <button class="play" type="button" aria-label="Assistir o vídeo do aplicativo Enxovaly">
@@ -1901,14 +2208,55 @@
         <figcaption>
           <span class="clip-title">Enxovaly</span>
           <span class="clip-sub">Apresentação de app · enxoval</span>
+          <span class="clip-tambem">também em Tecnologia, aplicativos e serviços</span>
           <a class="clip-link" href="https://www.instagram.com/reel/DgM_3HQusAC/" target="_blank" rel="noopener">ver no Instagram ↗</a>
         </figcaption>
       </figure>
+    </div>
 
+    <h3 class="nicho-faixa" id="tecnologia">Tecnologia, aplicativos e serviços <small>app, cadastro, imóvel e serviço</small></h3>
+    <div class="reel">
+      <figure class="clip" id="v-boticario">
+        <div class="frame frame-a">
+          <img class="capa" src="boticario-capa.jpg" alt="Revendedores Grupo Boticário — campanha de cadastro na Black Friday" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="boticario.mp4" preload="none" playsinline controls aria-label="Revendedores Grupo Boticário — campanha de cadastro na Black Friday"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Tecnologia</span>
+          <button class="play" type="button" aria-label="Assistir a campanha de cadastro do Grupo Boticário">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">Grupo Boticário</span>
+          <span class="clip-sub">Campanha de cadastro · renda extra</span>
+          <span class="clip-tambem">também em Beleza e cuidados pessoais</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DgIyhyszd6z/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
 
+      <figure class="clip" id="v-mrv">
+        <div class="frame frame-b">
+          <img class="capa" src="mrv-capa.jpg" alt="MRV — campanha de simulação de financiamento" width="720" height="1280" loading="lazy" decoding="async">
+          <video src="mrv.mp4" preload="none" playsinline controls aria-label="MRV — campanha de simulação de financiamento"></video>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame-tag">Tecnologia</span>
+          <button class="play" type="button" aria-label="Assistir a campanha de simulação da MRV">
+            <svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="clip-title">MRV</span>
+          <span class="clip-sub">Campanha de simulação · imóveis</span>
+          <a class="clip-link" href="https://www.instagram.com/reel/DgufLhCxEX_/" target="_blank" rel="noopener">ver no Instagram ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="reel reel-convite">
       <figure class="clip clip-convite">
         <div class="frame frame-invite">
-          <span class="invite-cap">O próximo pode ser o seu produto</span>
+          <div class="convite-area">
+            <span class="invite-cap">O próximo pode ser o seu produto</span>
+          </div>
         </div>
         <figcaption>
           <span class="clip-title">Sua marca aqui</span>
@@ -2001,12 +2349,115 @@
     </div>
   </section>
 
+  <!-- ================= SERVICOS ================= -->
+  <section id="servicos">
+    <div class="head">
+      <h2 class="poster">O que posso criar<br>para <span class="said">sua marca</span></h2>
+      <span class="note">formatos que eu entrego ✦</span>
+    </div>
+
+    <ol class="servicos">
+      <li class="servico">
+        <span class="serv-num">01</span>
+        <span class="serv-nome">Vídeos UGC para anúncios</span>
+        <span class="serv-desc">Peça feita para rodar como mídia paga: vertical, com gancho nos primeiros segundos.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">02</span>
+        <span class="serv-nome">Conteúdo orgânico para redes sociais</span>
+        <span class="serv-desc">Publicação no meu perfil, no tom em que a minha audiência já me lê.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">03</span>
+        <span class="serv-nome">Storytelling e depoimentos</span>
+        <span class="serv-desc">A história antes do produto: o problema, a escolha e o que mudou depois.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">04</span>
+        <span class="serv-nome">Reviews e testes de produtos</span>
+        <span class="serv-desc">Uso por alguns dias, comparo e digo o que funcionou e o que não funcionou.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">05</span>
+        <span class="serv-nome">Tutoriais e demonstrações</span>
+        <span class="serv-desc">Passo a passo de como usar, na ordem certa e no ritmo de quem está aprendendo.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">06</span>
+        <span class="serv-nome">Unboxing e primeiras impressões</span>
+        <span class="serv-desc">A chegada do produto, a embalagem e a reação de quem abre pela primeira vez.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">07</span>
+        <span class="serv-nome">Conteúdos em lojas físicas</span>
+        <span class="serv-desc">Gravação no ponto de venda: prateleira, preço e o achado do corredor.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">08</span>
+        <span class="serv-nome">Fotografias UGC</span>
+        <span class="serv-desc">Produto na mão, na pele e no ambiente, com luz natural e casa real.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">09</span>
+        <span class="serv-nome">Demonstração de aplicativos e serviços</span>
+        <span class="serv-desc">Tela gravada, cadastro e o caminho que o usuário percorre até o fim.</span>
+      </li>
+      <li class="servico">
+        <span class="serv-num">10</span>
+        <span class="serv-nome">Variações de ganchos e chamadas</span>
+        <span class="serv-desc">O mesmo conteúdo com aberturas e CTAs diferentes, para a marca testar qual rende mais.</span>
+      </li>
+    </ol>
+
+    <p class="servicos-foot">
+      Não achou o formato que precisa? Me descreva a campanha que eu digo se consigo entregar.
+    </p>
+  </section>
+
+  <hr class="rule-dash">
+
+  <!-- ================= RESULTADOS E FEEDBACKS =================
+       Secao pronta, por enquanto oculta: o atributo hidden tira ela do
+       site e do PDF. Para publicar, apague o hidden da tag <section> e
+       preencha com dado real e verificavel - print do painel da marca,
+       feedback que a marca escreveu, recontratacao que aconteceu.
+       Nao preencher com estimativa, media de mercado ou texto inventado. -->
+  <section id="resultados" hidden>
+    <div class="head">
+      <h2 class="poster">Resultados e <span class="said">feedbacks</span></h2>
+      <span class="note">o que as campanhas renderam ✦</span>
+    </div>
+
+    <div class="resultados">
+      <figure class="depo">
+        <blockquote>[feedback escrito pela marca]</blockquote>
+        <figcaption>
+          <span class="depo-nome">[nome de quem escreveu]</span>
+          <span class="depo-cargo">[cargo] · [marca] · [mês/ano]</span>
+        </figcaption>
+      </figure>
+
+      <dl class="numeros">
+        <div class="numero"><dt>Visualizações</dt><dd>—</dd><p>[campanha · período]</p></div>
+        <div class="numero"><dt>Retenção</dt><dd>—</dd><p>[média de tempo assistido]</p></div>
+        <div class="numero"><dt>Compartilhamentos</dt><dd>—</dd><p>[alcance ganho]</p></div>
+        <div class="numero"><dt>Salvamentos</dt><dd>—</dd><p>[gente guardando pra depois]</p></div>
+        <div class="numero"><dt>Recontratações</dt><dd>—</dd><p>[marcas que voltaram]</p></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ================= CONTATO ================= -->
   <section id="contato">
     <div class="contact">
       <div>
-        <h2 class="poster">Bora fazer<br>o seu <span class="said">vídeo?</span></h2>
-        <p>Me manda o produto, o prazo e o formato que você quer — por e-mail ou pelo direct — que eu devolvo o orçamento fechado no mesmo dia útil.</p>
+        <h2 class="poster">Qual é o próximo produto<br>que eu vou <span class="said">testar?</span></h2>
+        <p>Me conta um pouco sobre a sua marca, o produto e o que você espera da campanha. A partir disso, podemos pensar no formato que faz mais sentido para o seu público.</p>
+
+        <div class="contact-acoes">
+          <a class="btn sun" href="mailto:soraya.michelly@gmail.com?subject=Or%C3%A7amento%20UGC">Solicitar orçamento</a>
+          <a class="btn cream" href="mailto:soraya.michelly@gmail.com?subject=Briefing%20de%20campanha%20UGC&amp;body=Marca%3A%0AProduto%3A%0AObjetivo%20da%20campanha%3A%0AFormato%20desejado%3A%0APrazo%3A%0AOnde%20o%20v%C3%ADdeo%20vai%20rodar%3A%0ADireitos%20de%20uso%3A%0AObserva%C3%A7%C3%B5es%3A%0A">Enviar briefing</a>
+        </div>
       </div>
 
       <div class="channels">
@@ -2059,6 +2510,7 @@
 
     video.addEventListener('play', function () {
       frame.classList.add('playing');
+      frame.classList.add('tocou');
       document.querySelectorAll('.frame video').forEach(function (other) {
         if (other !== video) { other.pause(); }
       });
@@ -2129,6 +2581,33 @@
     pista.addEventListener('touchend', solta, { passive: true });
     pista.addEventListener('touchcancel', solta, { passive: true });
   })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Soraya Oliveira",
+  "jobTitle": "Criadora de conte\u00fado UGC",
+  "url": "https://sorayamichelly-dev.github.io/ugc/portfolio/",
+  "image": "https://sorayamichelly-dev.github.io/ugc/portfolio/soraya.jpg",
+  "email": "mailto:soraya.michelly@gmail.com",
+  "sameAs": [
+    "https://instagram.com/sorayaaoliroutine",
+    "https://tiktok.com/@sorayaaoliroutine",
+    "https://youtube.com/@sorayaaoliroutine"
+  ],
+  "knowsAbout": [
+    "Conte\u00fado gerado por usu\u00e1rio",
+    "V\u00eddeo de produto",
+    "Beleza e cuidados pessoais",
+    "Casa e limpeza",
+    "Alimenta\u00e7\u00e3o e varejo",
+    "Moda",
+    "Maternidade",
+    "Aplicativos e servi\u00e7os"
+  ]
+}
 </script>
 
 <script src="i18n.js" defer></script>

@@ -277,6 +277,115 @@ const EN = {
     'Send me the product, the deadline and the format you want — by email or DM — and I’ll send the full quote back the same business day.',
   'E-mail': 'Email',
 
+
+  /* ---------- v2: capa, destaque, segmentos, servicos e contato ---------- */
+  'Destaque': 'Featured',
+  'Segmentos': 'Segments',
+  'Serviços': 'Services',
+
+  'Criadora UGC · nano influenciadora': 'UGC Creator · nano influencer',
+  'Eu crio o conteúdo que <span class="said">gostaria de assistir</span> antes de comprar.':
+    'I make the content I’d <span class="said">want to watch</span> before buying.',
+  'Testo, observo os detalhes e mostro como cada produto funciona na rotina. Produzo vídeos e fotografias para marcas que querem despertar interesse, gerar identificação e ajudar o consumidor a decidir.':
+    'I test it, look at the details and show how each product works in real life. I make videos and photos for brands that want to spark interest, feel familiar and help the shopper decide.',
+  'Solicitar orçamento': 'Request a quote',
+  'Enviar briefing': 'Send a brief',
+
+  'Trabalhos em <span class="said">destaque</span>': 'Featured <span class="said">work</span>',
+  'seis abordagens diferentes ✦': 'six different approaches ✦',
+  'arraste de lado →': 'swipe sideways →',
+
+  'Storytelling emocional · maternidade': 'Emotional storytelling · motherhood',
+  'Campanha de cadastro e conversão': 'Sign-up and conversion campaign',
+  'Demonstração · antes e depois': 'Demo · before and after',
+  'Teste de produto e resultado': 'Product test and result',
+  'Produto integrado à rotina': 'Product inside the routine',
+  'Demonstração de aplicativo': 'App walkthrough',
+  'Tecnologia': 'Technology',
+  'Alimentação': 'Food',
+
+  'Sou Soraya Oliveira, tenho <strong>32 anos</strong>, sou <strong>contadora</strong>, esposa, <strong>mãe do Levi</strong> e <strong>criadora de conteúdo</strong>.':
+    'I am Soraya Oliveira, <strong>32</strong>, an <strong>accountant</strong>, a wife, <strong>Levi’s mum</strong> and a <strong>content creator</strong>.',
+  'realmente vale a compra': 'is really worth buying',
+  '02 · De onde vem o conteúdo': '02 · Where the content comes from',
+  'Entre o trabalho, a maternidade e os cuidados comigo e com a casa, encontro situações que também fazem parte da vida de outras mulheres.':
+    'Between work, motherhood and looking after myself and the house, I run into situations that are part of other women’s lives too.',
+  'Na hora de criar, parto de uma pergunta simples:': 'When I create, I start from a simple question:',
+  'O que eu gostaria de saber sobre esse produto antes de gastar meu dinheiro com ele?':
+    'What would I want to know about this product before spending my money on it?',
+  'Quer ver o seu produto <span class="said">com esse olhar</span>?':
+    'Want your product seen <span class="said">that way</span>?',
+  'Contadora': 'Accountant',
+  'Consumidora criteriosa': 'Careful shopper',
+  'Olhar analítico': 'Analytical eye',
+
+  'Conteúdos por <span class="said">segmento</span>': 'Work by <span class="said">segment</span>',
+  '23 vídeos, seis frentes': '23 videos, six fields',
+  'Beleza e cuidados pessoais <small>skincare, cabelo, maquiagem, perfumaria e banho</small>':
+    'Beauty and personal care <small>skincare, hair, make-up, fragrance and bath</small>',
+  'Casa, limpeza e organização <small>limpeza, cuidado com a casa e rotina doméstica</small>':
+    'Home, cleaning and organising <small>cleaning, home care and the daily routine</small>',
+  'Alimentação e varejo <small>cozinha, receita e eletro</small>':
+    'Food and retail <small>kitchen, recipes and appliances</small>',
+  'Moda e acessórios <small>provador, look e caimento</small>':
+    'Fashion and accessories <small>try-on, outfit and fit</small>',
+  'Maternidade e família <small>gestação, bebê e rotina de mãe</small>':
+    'Motherhood and family <small>pregnancy, baby and a mother’s routine</small>',
+  'Tecnologia, aplicativos e serviços <small>app, cadastro, imóvel e serviço</small>':
+    'Technology, apps and services <small>apps, sign-up, property and services</small>',
+  'também em Beleza e cuidados pessoais': 'also in Beauty and personal care',
+  'também em Casa, limpeza e organização': 'also in Home, cleaning and organising',
+  'também em Tecnologia, aplicativos e serviços': 'also in Technology, apps and services',
+
+  'O que posso criar<br>para <span class="said">sua marca</span>':
+    'What I can make<br>for <span class="said">your brand</span>',
+  'formatos que eu entrego ✦': 'formats I deliver ✦',
+  'Vídeos UGC para anúncios': 'UGC videos for ads',
+  'Peça feita para rodar como mídia paga: vertical, com gancho nos primeiros segundos.':
+    'Built to run as paid media: vertical, with a hook in the first seconds.',
+  'Conteúdo orgânico para redes sociais': 'Organic content for social media',
+  'Publicação no meu perfil, no tom em que a minha audiência já me lê.':
+    'Published on my own profile, in the voice my audience already reads me in.',
+  'Storytelling e depoimentos': 'Storytelling and testimonials',
+  'A história antes do produto: o problema, a escolha e o que mudou depois.':
+    'The story before the product: the problem, the choice and what changed after.',
+  'Reviews e testes de produtos': 'Reviews and product testing',
+  'Uso por alguns dias, comparo e digo o que funcionou e o que não funcionou.':
+    'I use it for a few days, compare it and say what worked and what did not.',
+  'Tutoriais e demonstrações': 'Tutorials and demos',
+  'Passo a passo de como usar, na ordem certa e no ritmo de quem está aprendendo.':
+    'Step by step, in the right order and at the pace of someone learning it.',
+  'Unboxing e primeiras impressões': 'Unboxing and first impressions',
+  'A chegada do produto, a embalagem e a reação de quem abre pela primeira vez.':
+    'The parcel arriving, the packaging and the reaction of opening it for the first time.',
+  'Conteúdos em lojas físicas': 'In-store content',
+  'Gravação no ponto de venda: prateleira, preço e o achado do corredor.':
+    'Filmed at the point of sale: the shelf, the price and the find in the aisle.',
+  'Fotografias UGC': 'UGC photography',
+  'Produto na mão, na pele e no ambiente, com luz natural e casa real.':
+    'Product in the hand, on the skin and in the room, in natural light and a real home.',
+  'Demonstração de aplicativos e serviços': 'App and service walkthroughs',
+  'Tela gravada, cadastro e o caminho que o usuário percorre até o fim.':
+    'Screen recording, sign-up and the whole path the user goes through.',
+  'Variações de ganchos e chamadas': 'Hook and CTA variations',
+  'O mesmo conteúdo com aberturas e CTAs diferentes, para a marca testar qual rende mais.':
+    'The same content with different openings and CTAs, so the brand can test what performs.',
+  'Não achou o formato que precisa? Me descreva a campanha que eu digo se consigo entregar.':
+    'Not seeing the format you need? Describe the campaign and I will tell you if I can deliver it.',
+
+  'Resultados e <span class="said">feedbacks</span>': 'Results and <span class="said">feedback</span>',
+  'o que as campanhas renderam ✦': 'what the campaigns returned ✦',
+  'Visualizações': 'Views',
+  'Retenção': 'Retention',
+  'Compartilhamentos': 'Shares',
+  'Salvamentos': 'Saves',
+  'Recontratações': 'Repeat bookings',
+
+  'Qual é o próximo produto<br>que eu vou <span class="said">testar?</span>':
+    'What is the next product<br>I am going to <span class="said">test?</span>',
+  'Me conta um pouco sobre a sua marca, o produto e o que você espera da campanha. A partir disso, podemos pensar no formato que faz mais sentido para o seu público.':
+    'Tell me a bit about your brand, the product and what you expect from the campaign. From there we can work out the format that makes the most sense for your audience.',
+
   /* rodape */
   'Soraya Oliveira · Portfólio UGC': 'Soraya Oliveira · UGC Portfolio',
   'Dezembro de 2026': 'December 2026',
@@ -323,7 +432,8 @@ function idiomaInicial() {
   let salvo = null;
   try { salvo = localStorage.getItem('idioma'); } catch (e) {}
   if (salvo === 'pt' || salvo === 'en') return salvo;
-  const navegador = (navigator.language || navigator.userLanguage || 'pt').toLowerCase();
+  const navegador = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  if (!navegador) return 'pt';            // sem pista nenhuma: portugues
   return navegador.startsWith('pt') ? 'pt' : 'en';
 }
 
