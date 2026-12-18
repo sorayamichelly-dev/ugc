@@ -391,7 +391,7 @@ const EN = {
   'Dezembro de 2026': 'December 2026',
 };
 
-const TITULO = { pt: 'Soraya Oliveira UGC', en: 'Soraya Oliveira · UGC Creator' };
+const TITULO = { pt: 'Soraya Oliveira · Criadora UGC', en: 'Soraya Oliveira · UGC Creator' };
 
 const ALVOS = 'h1,h2,h3,p,li,dt,dd,span,a,button,blockquote,figcaption,small';
 const original = new Map();
