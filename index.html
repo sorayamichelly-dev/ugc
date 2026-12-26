@@ -33,6 +33,7 @@
   * { box-sizing: border-box; }
 
   body {
+    margin: 0;
     background: var(--ground);
     color: var(--ink);
     font-family: var(--body);
@@ -72,6 +73,7 @@
     margin: 0 auto;
     padding: clamp(22px, 5vw, 40px) clamp(18px, 5vw, 24px) clamp(26px, 5vw, 40px);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: center;
     gap: clamp(10px, 1.6vh, 16px);
@@ -144,6 +146,7 @@
 
   .links {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(11px, 1.5vh, 16px);
     width: 100%;
   }
@@ -164,6 +167,7 @@
     line-height: 1.2;
     box-shadow: 5px 5px 0 var(--ink);
     transition: transform .12s ease, box-shadow .12s ease;
+    min-width: 0;
   }
 
   .link:hover,
@@ -181,6 +185,15 @@
     letter-spacing: 0.04em;
     color: var(--ink-2);
     white-space: nowrap;
+    min-width: 0;
+  }
+
+  /* celular estreito: o endereco longo pode quebrar em vez de estourar */
+  @media (max-width: 380px) {
+    .link.mail .at { white-space: normal; overflow-wrap: anywhere; text-align: right; }
+    .cupom { gap: 8px; padding-inline: 15px; }
+    .cupom-codigo { font-size: 11.5px; letter-spacing: 0.02em; }
+    .cupom.codigo-longo .cupom-codigo { font-size: 10.5px; }
   }
 
   .link.zap {
@@ -226,11 +239,13 @@
   .cupom-lista {
     width: 100%;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(9px, 1.2vh, 12px);
   }
 
   .cupom {
     width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -260,9 +275,8 @@
 
   .cupom.letty { background: var(--berry-soft); }
   .cupom.simple { background: var(--lilac-soft); }
-  .cupom.polea { background: var(--sky-soft); }
-  .cupom.neutrogena { background: var(--mint-soft); }
-  .cupom.forever { background: var(--tangerine-soft); }
+  .cupom.rituaria { background: var(--sky-soft); }
+  .cupom.renovabe { background: var(--tangerine-soft); }
 
   /* nome comprido + codigo comprido nao cabiam na mesma linha e o nome da
      marca quebrava em duas; aqui os dois encolhem um pouco e cabem */
@@ -293,9 +307,10 @@
   .destaque {
     width: 100%;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     justify-items: center;
-    margin-top: 4px;
+    margin: 2px 0 6px;
   }
 
   .destaque .nota {
@@ -339,6 +354,15 @@
 
   <p class="bio">achados, rotina real e conteúdo que vende</p>
 
+  <div class="destaque">
+    <span class="nota">é uma marca? olha aqui ↓</span>
+
+    <a class="link portfolio" href="portfolio/" target="_blank" rel="noopener" style="width:100%">
+      <span>Meu portfólio UGC</span>
+      <span class="at">ver vídeos ↗</span>
+    </a>
+  </div>
+
   <div class="links">
     <a class="link zap" href="https://chat.whatsapp.com/JmLnnwPlndc449T1YttcDg?s=cl&amp;p=i&amp;mlu=4" target="_blank" rel="noopener">
       <span>Grupo de ofertas no WhatsApp</span>
@@ -381,39 +405,24 @@
         <span class="cupom-acao">copiar</span>
       </button>
 
-      <button class="cupom simple" type="button" data-codigo="S-SORAYAAOLIROUTINE">
+      <button class="cupom simple codigo-longo" type="button" data-codigo="S-SORAYAAOLIROUTINE">
         <span>Simple</span>
         <span class="cupom-codigo">S-SORAYAAOLIROUTINE</span>
         <span class="cupom-acao">copiar</span>
       </button>
 
-      <button class="cupom polea" type="button" data-codigo="SORAYA5">
-        <span>Polea Care</span>
-        <span class="cupom-codigo">SORAYA5</span>
+      <button class="cupom rituaria" type="button" data-codigo="SORAYAAOLI">
+        <span>Rituária</span>
+        <span class="cupom-codigo">SORAYAAOLI</span>
         <span class="cupom-acao">copiar</span>
       </button>
 
-      <button class="cupom neutrogena" type="button" data-codigo="NTG10">
-        <span>Neutrogena</span>
-        <span class="cupom-codigo">NTG10</span>
-        <span class="cupom-acao">copiar</span>
-      </button>
-
-      <button class="cupom forever codigo-longo" type="button" data-codigo="FLSORAYAAOLIROUTINE">
-        <span>Forever Liss</span>
-        <span class="cupom-codigo">FLSORAYAAOLIROUTINE</span>
+      <button class="cupom renovabe" type="button" data-codigo="SORAYA-TLF">
+        <span>Renova Be</span>
+        <span class="cupom-codigo">SORAYA-TLF</span>
         <span class="cupom-acao">copiar</span>
       </button>
     </div>
-  </div>
-
-  <div class="destaque">
-    <span class="nota">é uma marca? olha aqui ↓</span>
-
-    <a class="link portfolio" href="portfolio/" target="_blank" rel="noopener" style="width:100%">
-      <span>Meu portfólio UGC</span>
-      <span class="at">ver vídeos ↗</span>
-    </a>
   </div>
 
   <footer>
