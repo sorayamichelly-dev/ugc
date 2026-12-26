@@ -186,6 +186,7 @@ const EN = {
   'Perfume Aurora · fragrância': 'Aurora perfume · fragrance',
   'MRV': 'MRV',
   'Campanha de simulação · imóveis': 'Mortgage simulation campaign · real estate',
+  'Controle parental · aplicativo': 'Parental controls · app',
   'Grupo Boticário': 'Grupo Boticário',
   'Campanha de cadastro · renda extra': 'Sign-up campaign · side income',
   'Rexona': 'Rexona',
@@ -334,6 +335,7 @@ const EN = {
   'Tecnologia, aplicativos e serviços <small>app, cadastro, imóvel e serviço</small>':
     'Technology, apps and services <small>apps, sign-up, property and services</small>',
   'também em Beleza e cuidados pessoais': 'also in Beauty and personal care',
+  'também em Maternidade e família': 'also in Motherhood and family',
   'também em Casa, limpeza e organização': 'also in Home, cleaning and organising',
   'também em Tecnologia, aplicativos e serviços': 'also in Technology, apps and services',
 
